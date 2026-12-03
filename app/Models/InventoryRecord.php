@@ -94,11 +94,14 @@ class InventoryRecord extends Model
         return $this->belongsTo(User::class, 'created_by');
     }
 
-    /** This lot has been consumed by production and must be preserved for cost history. */
+    /**
+     * This lot is still drawn on by production and must be preserved for cost history.
+     * Stock returned by deleted productions (quantity_out back to 0) no longer counts,
+     * even though its old consumption/reversal movements remain on file.
+     */
     public function hasBeenConsumed(): bool
     {
-        return (float) $this->quantity_out > 0
-            || $this->movements()->where('type', 'consumption')->exists();
+        return (float) $this->quantity_out > 0;
     }
 
     public function getIsExpiredAttribute(): bool
