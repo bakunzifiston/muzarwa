@@ -25,11 +25,13 @@
             </div>
         </form>
 
+        <x-admin.bulk-delete resource="employees" noun="employee" />
+
         <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
             <table class="min-w-full divide-y divide-slate-200 text-sm">
                 <thead class="bg-slate-50">
                     @php($nextDirection = $direction === 'asc' ? 'desc' : 'asc')
-                    <tr>
+                    <tr><th class="w-8 px-3 py-2"><x-admin.bulk-check resource="employees" all /></th>
                         <th class="px-4 py-3 text-left font-semibold text-slate-600">Photo</th>
                         <th class="px-4 py-3 text-left font-semibold text-slate-600">
                             <a href="{{ route('admin.employees.index', array_merge(request()->query(), ['sort' => 'id', 'direction' => $sort === 'id' ? $nextDirection : 'asc'])) }}">Employee ID</a>
@@ -47,7 +49,7 @@
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                     @forelse ($employees as $employee)
-                        <tr>
+                        <tr><td class="px-3 py-2"><x-admin.bulk-check resource="employees" :id="$employee->id" /></td>
                             <td class="px-4 py-3">
                                 @if ($employee->photo)
                                     <img src="{{ Storage::url($employee->photo) }}" alt="{{ $employee->name }}" class="h-10 w-10 rounded-full object-cover">
@@ -78,7 +80,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="9" class="px-4 py-8 text-center text-slate-500">No employees found.</td>
+                            <td colspan="10" class="px-4 py-8 text-center text-slate-500">No employees found.</td>
                         </tr>
                     @endforelse
                 </tbody>

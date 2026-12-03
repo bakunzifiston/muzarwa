@@ -41,12 +41,14 @@
             <div class="flex items-end"><button class="rounded-lg bg-teal-700 px-4 py-2 font-semibold text-white">Record payment</button></div>
         </form>
 
+        <x-admin.bulk-delete resource="supplier-payments" noun="supplier payment" />
+
         <div class="overflow-x-auto rounded-xl border bg-white">
             <table class="w-full text-left text-sm">
-                <thead class="bg-slate-100"><tr><th class="p-3">Paid on</th><th class="p-3">Supplier</th><th class="p-3">Purchase</th><th class="p-3">Method</th><th class="p-3">Account</th><th class="p-3 text-right">Amount</th><th class="p-3"></th></tr></thead>
+                <thead class="bg-slate-100"><tr><th class="p-3 w-8"><x-admin.bulk-check resource="supplier-payments" all /></th><th class="p-3">Paid on</th><th class="p-3">Supplier</th><th class="p-3">Purchase</th><th class="p-3">Method</th><th class="p-3">Account</th><th class="p-3 text-right">Amount</th><th class="p-3"></th></tr></thead>
                 <tbody>
                 @forelse($payments as $payment)
-                    <tr class="border-t">
+                    <tr class="border-t"><td class="p-3"><x-admin.bulk-check resource="supplier-payments" :id="$payment->id" /></td>
                         <td class="p-3">{{ $payment->paid_at?->format('d M Y') }}</td>
                         <td class="p-3">{{ $payment->supplier?->name ?? $payment->supplier_name ?? '—' }}</td>
                         <td class="p-3 text-slate-600">{{ $payment->inventoryRecord?->item_name ?? 'Not linked' }}</td>
@@ -61,7 +63,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="7" class="p-6 text-slate-500">No supplier payments recorded. Operating cash outflow will read as zero until some are.</td></tr>
+                    <tr><td colspan="8" class="p-6 text-slate-500">No supplier payments recorded. Operating cash outflow will read as zero until some are.</td></tr>
                 @endforelse
                 </tbody>
             </table>

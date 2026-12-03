@@ -37,10 +37,12 @@
             </div>
         @endif
 
+        <x-admin.bulk-delete resource="customers" noun="customer" />
+
         <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
             <table class="min-w-full divide-y divide-slate-200 text-sm">
                 <thead class="bg-slate-50">
-                    <tr>
+                    <tr><th class="w-8 px-3 py-2"><x-admin.bulk-check resource="customers" all /></th>
                         @php
                             $sortLink = fn (string $column, string $label) =>
                                 '<a class="inline-flex items-center gap-1 hover:text-teal-700" href="' .
@@ -59,7 +61,7 @@
                 <tbody class="divide-y divide-slate-100">
                     @forelse($customers as $customer)
                         @php($balance = max(0, (float) ($customer->lifetime_value ?? 0) - (float) ($customer->total_paid ?? 0)))
-                        <tr class="hover:bg-slate-50/60">
+                        <tr class="hover:bg-slate-50/60"><td class="px-3 py-2"><x-admin.bulk-check resource="customers" :id="$customer->id" /></td>
                             <td class="px-3 py-2">
                                 <a href="{{ route('admin.customers.show', $customer) }}" class="font-medium text-teal-800 hover:underline">{{ $customer->name }}</a>
                                 @if ($customer->source === 'storefront')
@@ -88,7 +90,7 @@
                             </td>
                         </tr>
                     @empty
-                        <tr><td colspan="7" class="px-4 py-6 text-center text-slate-500">No customers found.</td></tr>
+                        <tr><td colspan="8" class="px-4 py-6 text-center text-slate-500">No customers found.</td></tr>
                     @endforelse
                 </tbody>
             </table>

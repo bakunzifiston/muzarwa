@@ -36,12 +36,14 @@
             </p>
         </form>
 
+        <x-admin.bulk-delete resource="fixed-assets" noun="asset" />
+
         <div class="overflow-x-auto rounded-xl border bg-white">
             <table class="w-full text-left text-sm">
-                <thead class="bg-slate-100"><tr><th class="p-3">Asset</th><th class="p-3">Acquired</th><th class="p-3 text-right">Cost</th><th class="p-3 text-right">Monthly charge</th><th class="p-3 text-right">Accumulated</th><th class="p-3 text-right">Net book value</th><th class="p-3"></th></tr></thead>
+                <thead class="bg-slate-100"><tr><th class="p-3 w-8"><x-admin.bulk-check resource="fixed-assets" all /></th><th class="p-3">Asset</th><th class="p-3">Acquired</th><th class="p-3 text-right">Cost</th><th class="p-3 text-right">Monthly charge</th><th class="p-3 text-right">Accumulated</th><th class="p-3 text-right">Net book value</th><th class="p-3"></th></tr></thead>
                 <tbody>
                 @forelse($assets as $asset)
-                    <tr class="border-t">
+                    <tr class="border-t"><td class="p-3"><x-admin.bulk-check resource="fixed-assets" :id="$asset->id" /></td>
                         <td class="p-3"><span class="font-medium">{{ $asset->name }}</span>@if($asset->category)<span class="block text-slate-500">{{ $asset->category }}</span>@endif</td>
                         <td class="p-3">{{ $asset->acquisition_date?->format('d M Y') }}<span class="block text-slate-500">{{ $asset->useful_life_months }} months</span></td>
                         <td class="p-3 text-right tabular-nums">{{ number_format((float) $asset->cost, 2) }}</td>
@@ -56,7 +58,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="7" class="p-6 text-slate-500">No assets registered, so no depreciation is charged anywhere. Register the machinery to start the schedule.</td></tr>
+                    <tr><td colspan="8" class="p-6 text-slate-500">No assets registered, so no depreciation is charged anywhere. Register the machinery to start the schedule.</td></tr>
                 @endforelse
                 </tbody>
             </table>

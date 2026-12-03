@@ -39,12 +39,14 @@
                 <a href="{{ route('admin.sales.index') }}" class="ml-auto text-xs text-teal-600 hover:underline">Clear filters</a>
             </div>
         @endif
+        @can('delete-records')<x-admin.bulk-delete resource="sales" noun="sale" />@endcan
+
         <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
             <table class="min-w-full divide-y divide-slate-200 text-sm">
-                <thead class="bg-slate-50"><tr><th class="px-3 py-2 text-left">Sale ID</th><th class="px-3 py-2 text-left">Customer</th><th class="px-3 py-2 text-left">Channel</th><th class="px-3 py-2 text-left">Invoice</th><th class="px-3 py-2 text-left">Items</th><th class="px-3 py-2 text-left">Total Revenue</th><th class="px-3 py-2 text-left">Balance Due</th><th class="px-3 py-2 text-left">Payment</th><th class="px-3 py-2 text-left">Delivery</th><th class="px-3 py-2 text-left">Sale Date</th><th class="px-3 py-2 text-left">Actions</th></tr></thead>
+                <thead class="bg-slate-50"><tr>@can('delete-records')<th class="w-8 px-3 py-2"><x-admin.bulk-check resource="sales" all /></th>@endcan<th class="px-3 py-2 text-left">Sale ID</th><th class="px-3 py-2 text-left">Customer</th><th class="px-3 py-2 text-left">Channel</th><th class="px-3 py-2 text-left">Invoice</th><th class="px-3 py-2 text-left">Items</th><th class="px-3 py-2 text-left">Total Revenue</th><th class="px-3 py-2 text-left">Balance Due</th><th class="px-3 py-2 text-left">Payment</th><th class="px-3 py-2 text-left">Delivery</th><th class="px-3 py-2 text-left">Sale Date</th><th class="px-3 py-2 text-left">Actions</th></tr></thead>
                 <tbody class="divide-y divide-slate-100">
                     @forelse($sales as $sale)
-                        <tr>
+                        <tr>@can('delete-records')<td class="px-3 py-2"><x-admin.bulk-check resource="sales" :id="$sale->id" /></td>@endcan
                             <td class="px-3 py-2">{{ $sale->sales_id }}</td>
                             <td class="px-3 py-2">{{ $sale->customer_name }}</td>
                             <td class="px-3 py-2">
@@ -85,7 +87,7 @@
                             </td>
                         </tr>
                     @empty
-                        <tr><td colspan="11" class="px-4 py-6 text-center text-slate-500">No sales found.</td></tr>
+                        <tr><td colspan="12" class="px-4 py-6 text-center text-slate-500">No sales found.</td></tr>
                     @endforelse
                 </tbody>
             </table>

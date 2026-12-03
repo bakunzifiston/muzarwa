@@ -13,6 +13,7 @@
         <table class="min-w-full divide-y divide-slate-200 text-sm">
             <thead class="bg-slate-50">
                 <tr>
+                    <th class="w-8 px-4 py-3"></th>
                     <th class="w-12 px-4 py-3 text-left font-semibold text-slate-600">#</th>
                     <th class="px-4 py-3 text-left font-semibold text-slate-600">Category name</th>
                     <th class="px-4 py-3 text-right font-semibold text-slate-600">Expenses logged</th>
@@ -22,6 +23,7 @@
             <tbody class="divide-y divide-slate-100">
                 @forelse ($categories as $index => $category)
                     <tr x-show="editingId !== {{ $category->id }}">
+                        <td class="px-4 py-3"><x-admin.bulk-check resource="expense-categories" :id="$category->id" /></td>
                         <td class="px-4 py-3 text-slate-500">{{ $index + 1 }}</td>
                         <td class="px-4 py-3 font-medium text-slate-900">{{ $category->name }}</td>
                         <td class="px-4 py-3 text-right text-slate-700">{{ number_format($category->expenses_count) }}</td>
@@ -45,6 +47,7 @@
                         </td>
                     </tr>
                     <tr x-show="editingId === {{ $category->id }}" x-cloak>
+                        <td class="px-4 py-3"></td>
                         <td class="px-4 py-3 text-slate-500">{{ $index + 1 }}</td>
                         <td colspan="3" class="px-4 py-3">
                             <form method="POST" action="{{ route('admin.expense-categories.update', $category) }}" class="flex flex-wrap items-end gap-3">
@@ -80,7 +83,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="4" class="px-4 py-8 text-center text-slate-500">No categories yet — add one above.</td>
+                        <td colspan="5" class="px-4 py-8 text-center text-slate-500">No categories yet — add one above.</td>
                     </tr>
                 @endforelse
             </tbody>

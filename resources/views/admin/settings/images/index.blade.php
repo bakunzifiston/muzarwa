@@ -14,6 +14,8 @@
             <div class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{{ session('status') }}</div>
         @endif
 
+        <x-admin.bulk-delete resource="site-images" noun="image" />
+
         @if($images->isEmpty())
             <div class="rounded-2xl border border-slate-200 bg-white px-6 py-10 text-center shadow-sm">
                 <p class="text-sm text-slate-500">No images uploaded yet.</p>
@@ -28,7 +30,8 @@
                         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                             @foreach($grouped[$ctx] as $image)
                                 <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm {{ $image->is_active ? '' : 'opacity-60' }}">
-                                    <div class="aspect-video bg-slate-100">
+                                    <div class="relative aspect-video bg-slate-100">
+                                        <span class="absolute left-2 top-2 z-10 rounded bg-white/90 p-1 shadow"><x-admin.bulk-check resource="site-images" :id="$image->id" /></span>
                                         <img src="{{ Storage::disk('public')->url($image->path) }}" alt="{{ $image->label }}" class="h-full w-full object-cover">
                                     </div>
                                     <div class="p-3 space-y-2">

@@ -20,10 +20,12 @@
             </div>
         </form>
 
+        <x-admin.bulk-delete resource="contact-submissions" noun="submission" />
+
         <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
             <table class="min-w-full divide-y divide-slate-200 text-sm">
                 <thead class="bg-slate-50">
-                    <tr>
+                    <tr><th class="w-8 px-3 py-2"><x-admin.bulk-check resource="contact-submissions" all /></th>
                         <th class="px-4 py-3 text-left font-semibold text-slate-600">Name</th>
                         <th class="px-4 py-3 text-left font-semibold text-slate-600">Email</th>
                         <th class="px-4 py-3 text-left font-semibold text-slate-600">Subject</th>
@@ -33,7 +35,7 @@
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                     @forelse ($submissions as $submission)
-                        <tr>
+                        <tr><td class="px-3 py-2"><x-admin.bulk-check resource="contact-submissions" :id="$submission->id" /></td>
                             <td class="px-4 py-3 text-slate-800">{{ $submission->name }}</td>
                             <td class="px-4 py-3 text-slate-700">{{ $submission->email }}</td>
                             <td class="px-4 py-3 text-slate-700">{{ $submission->subject ?: '-' }}</td>
@@ -51,7 +53,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="px-4 py-8 text-center text-slate-500">No submissions found.</td>
+                            <td colspan="6" class="px-4 py-8 text-center text-slate-500">No submissions found.</td>
                         </tr>
                     @endforelse
                 </tbody>

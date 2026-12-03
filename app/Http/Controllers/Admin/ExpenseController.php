@@ -45,6 +45,7 @@ class ExpenseController extends Controller
                     'currency' => $e->currency,
                     'by' => $e->creator?->name,
                     'source' => 'expense',
+                    'id' => $e->id,
                     'edit_url' => route('admin.expenses.edit', $e),
                     'delete_url' => route('admin.expenses.destroy', $e),
                     'id' => $e->id,

@@ -14,6 +14,8 @@
             <div class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{{ session('status') }}</div>
         @endif
 
+        <x-admin.bulk-delete resource="email-routing" noun="routing rule" />
+
         @php $grouped = $rules->groupBy('event'); @endphp
 
         @if($rules->isEmpty())
@@ -32,6 +34,7 @@
                         <table class="min-w-full text-sm">
                             <thead class="bg-slate-50">
                                 <tr>
+                                    <th class="w-8 px-4 py-2"></th>
                                     <th class="px-4 py-2 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Recipient Email</th>
                                     <th class="px-4 py-2 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Name</th>
                                     <th class="px-4 py-2 text-center text-xs font-semibold uppercase tracking-wide text-slate-500">Active</th>
@@ -41,6 +44,7 @@
                             <tbody class="divide-y divide-slate-100">
                                 @foreach($grouped[$event] as $rule)
                                     <tr class="hover:bg-slate-50/60">
+                                        <td class="px-4 py-2"><x-admin.bulk-check resource="email-routing" :id="$rule->id" /></td>
                                         <td class="px-4 py-2 font-mono text-xs text-slate-700">{{ $rule->recipient_email }}</td>
                                         <td class="px-4 py-2 text-slate-600">{{ $rule->recipient_name ?: '—' }}</td>
                                         <td class="px-4 py-2 text-center">

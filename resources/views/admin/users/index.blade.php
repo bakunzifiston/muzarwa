@@ -35,10 +35,12 @@
             </div>
         </form>
 
+        <x-admin.bulk-delete resource="users" noun="user" />
+
         <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
             <table class="min-w-full divide-y divide-slate-200 text-sm">
                 <thead class="bg-slate-50">
-                    <tr>
+                    <tr><th class="w-8 px-3 py-2"><x-admin.bulk-check resource="users" all /></th>
                         @php
                             $nextDirection = $direction === 'asc' ? 'desc' : 'asc';
                         @endphp
@@ -59,7 +61,7 @@
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                     @forelse ($users as $user)
-                        <tr>
+                        <tr><td class="px-3 py-2"><x-admin.bulk-check resource="users" :id="$user->id" /></td>
                             <td class="px-4 py-3 text-slate-800">{{ $user->name }}</td>
                             <td class="px-4 py-3 text-slate-700">{{ $user->email }}</td>
                             <td class="px-4 py-3"><x-admin.role-badge :role="$user->role" :active="$user->is_active" /></td>
@@ -80,7 +82,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="px-4 py-8 text-center text-slate-500">No users found.</td>
+                            <td colspan="6" class="px-4 py-8 text-center text-slate-500">No users found.</td>
                         </tr>
                     @endforelse
                 </tbody>

@@ -30,12 +30,14 @@
             <div class="flex items-end"><button class="rounded-lg bg-teal-700 px-4 py-2 font-semibold text-white">Record loan</button></div>
         </form>
 
+        <x-admin.bulk-delete resource="loans" noun="loan" />
+
         <div class="space-y-4">
             @forelse($loans as $loan)
                 <div class="rounded-xl border bg-white p-5">
                     <div class="flex flex-wrap items-start justify-between gap-4">
                         <div>
-                            <h3 class="font-semibold">{{ $loan->lender }} @if($loan->reference)<span class="font-normal text-slate-500">· {{ $loan->reference }}</span>@endif</h3>
+                            <h3 class="font-semibold"><span class="mr-2 inline-block align-middle"><x-admin.bulk-check resource="loans" :id="$loan->id" /></span>{{ $loan->lender }} @if($loan->reference)<span class="font-normal text-slate-500">· {{ $loan->reference }}</span>@endif</h3>
                             <p class="text-sm text-slate-600">
                                 Drawn {{ $loan->start_date?->format('d M Y') }} · {{ number_format((float) $loan->principal, 2) }} RWF over {{ $loan->term_months }} months ·
                                 {{ $loan->interest_rate }}% {{ $loan->rate_basis }} · {{ $statuses[$loan->status] ?? $loan->status }}
@@ -67,13 +69,15 @@
         <x-admin.table-pagination :paginator="$loans" label="loans" />
 
         @if($repayments->isNotEmpty())
+            <x-admin.bulk-delete resource="loan-repayments" noun="repayment" />
             <div class="overflow-x-auto rounded-xl border bg-white">
                 <table class="w-full text-left text-sm">
                     <caption class="p-3 text-left font-semibold">Recent repayments</caption>
-                    <thead class="bg-slate-100"><tr><th class="p-3">Paid on</th><th class="p-3">Lender</th><th class="p-3 text-right">Total</th><th class="p-3 text-right">Principal</th><th class="p-3 text-right">Interest</th><th class="p-3"></th></tr></thead>
+                    <thead class="bg-slate-100"><tr><th class="p-3 w-8"><x-admin.bulk-check resource="loan-repayments" all /></th><th class="p-3">Paid on</th><th class="p-3">Lender</th><th class="p-3 text-right">Total</th><th class="p-3 text-right">Principal</th><th class="p-3 text-right">Interest</th><th class="p-3"></th></tr></thead>
                     <tbody>
                     @foreach($repayments as $repayment)
                         <tr class="border-t">
+                            <td class="p-3"><x-admin.bulk-check resource="loan-repayments" :id="$repayment->id" /></td>
                             <td class="p-3">{{ $repayment->paid_at?->format('d M Y') }}</td>
                             <td class="p-3">{{ $repayment->loan?->lender }}</td>
                             <td class="p-3 text-right tabular-nums">{{ number_format((float) $repayment->total_amount, 2) }}</td>

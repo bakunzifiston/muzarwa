@@ -25,11 +25,13 @@
             </div>
         </form>
 
+        <x-admin.bulk-delete resource="products" noun="product" />
+
         <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
             <table class="min-w-full divide-y divide-slate-200 text-sm">
                 <thead class="bg-slate-50">
                     @php($nextDirection = $direction === 'asc' ? 'desc' : 'asc')
-                    <tr>
+                    <tr><th class="w-8 px-3 py-2"><x-admin.bulk-check resource="products" all /></th>
                         <th class="px-4 py-3 text-left font-semibold text-slate-600">Image</th>
                         <th class="px-4 py-3 text-left font-semibold text-slate-600">
                             <a href="{{ route('admin.products.index', array_merge(request()->query(), ['sort' => 'type', 'direction' => $sort === 'type' ? $nextDirection : 'asc'])) }}">Name</a>
@@ -44,7 +46,7 @@
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                     @forelse ($products as $product)
-                        <tr>
+                        <tr><td class="px-3 py-2"><x-admin.bulk-check resource="products" :id="$product->id" /></td>
                             <td class="px-4 py-3">
                                 @if ($product->image_path)
                                     <img src="{{ $product->image_url }}" alt="{{ $product->name }}" class="h-10 w-10 rounded-lg object-cover ring-1 ring-slate-200">
@@ -72,7 +74,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="px-4 py-8 text-center text-slate-500">No products found.</td>
+                            <td colspan="7" class="px-4 py-8 text-center text-slate-500">No products found.</td>
                         </tr>
                     @endforelse
                 </tbody>

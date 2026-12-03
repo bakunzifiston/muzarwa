@@ -14,6 +14,8 @@
             <div class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{{ session('status') }}</div>
         @endif
 
+        <x-admin.bulk-delete resource="contact-channels" noun="contact channel" />
+
         @php
             $grouped = $channels->groupBy('type');
             $typeLabels = ['phone' => 'Phone', 'email' => 'Email', 'whatsapp' => 'WhatsApp', 'address' => 'Address', 'social' => 'Social'];
@@ -28,6 +30,7 @@
                     <table class="min-w-full text-sm">
                         <thead class="bg-slate-50">
                             <tr>
+                                <th class="w-8 px-4 py-2"></th>
                                 <th class="px-4 py-2 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Label</th>
                                 <th class="px-4 py-2 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Value</th>
                                 <th class="px-4 py-2 text-center text-xs font-semibold uppercase tracking-wide text-slate-500">Primary</th>
@@ -39,6 +42,7 @@
                         <tbody class="divide-y divide-slate-100">
                             @foreach($grouped[$type] as $channel)
                                 <tr class="hover:bg-slate-50/60">
+                                    <td class="px-4 py-2"><x-admin.bulk-check resource="contact-channels" :id="$channel->id" /></td>
                                     <td class="px-4 py-2 font-medium text-slate-800">{{ $channel->label }}</td>
                                     <td class="px-4 py-2 text-slate-600 font-mono text-xs">{{ $channel->value }}</td>
                                     <td class="px-4 py-2 text-center">

@@ -49,9 +49,11 @@
     <button type="submit" class="mt-5 rounded-lg bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800">Upload photos</button>
 </form>
 
+<x-admin.bulk-delete resource="gallery-photos" noun="photo" />
+
 <x-admin.ecommerce-data-table>
     <thead>
-        <tr>
+        <tr><th><x-admin.bulk-check resource="gallery-photos" all /></th>
             <th>Preview</th>
             <th>Album</th>
             <th>Caption</th>
@@ -62,7 +64,7 @@
     </thead>
     <tbody class="divide-y divide-slate-100">
         @forelse ($photos as $photo)
-            <tr>
+            <tr><td><x-admin.bulk-check resource="gallery-photos" :id="$photo->id" /></td>
                 <td>
                     <img src="{{ $photo->image_url }}" alt="{{ $photo->alt }}" class="h-16 w-28 rounded-md object-cover ring-1 ring-slate-200">
                 </td>
@@ -121,7 +123,7 @@
             </tr>
         @empty
             <tr>
-                <td colspan="6" class="admin-table-empty">No gallery photos uploaded yet. Upload images above to populate the storefront gallery.</td>
+                <td colspan="7" class="admin-table-empty">No gallery photos uploaded yet. Upload images above to populate the storefront gallery.</td>
             </tr>
         @endforelse
     </tbody>

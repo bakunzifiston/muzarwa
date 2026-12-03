@@ -71,7 +71,7 @@ class SupplierPaymentController extends Controller
     }
 
     /** Keep the running settled total on a purchase in step with the payments recorded. */
-    private function recalculatePayable(InventoryRecord $record): void
+    public function recalculatePayable(InventoryRecord $record): void
     {
         $paid = (float) SupplierPayment::query()->where('inventory_record_id', $record->id)->sum('amount');
         $total = (float) $record->total_amount;

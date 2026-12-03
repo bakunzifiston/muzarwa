@@ -31,12 +31,14 @@
             </div>
         </form>
 
+        @can('delete-records')<x-admin.bulk-delete resource="inventory-records" noun="inventory record" />@endcan
+
         <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
             <table class="min-w-full divide-y divide-slate-200 text-sm">
-                <thead class="bg-slate-50"><tr><th class="px-3 py-2 text-left">Supplier</th><th class="px-3 py-2 text-left">Invoice</th><th class="px-3 py-2 text-left">Type</th><th class="px-3 py-2 text-left">Item</th><th class="px-3 py-2 text-right">In</th><th class="px-3 py-2 text-right">Out</th><th class="px-3 py-2 text-right">On hand</th><th class="px-3 py-2 text-left">Unit Cost</th><th class="px-3 py-2 text-left">Line Value</th><th class="px-3 py-2 text-left">Total</th><th class="px-3 py-2 text-left">Paid</th><th class="px-3 py-2 text-left">Status</th><th class="px-3 py-2 text-left">Overdue</th><th class="px-3 py-2 text-left">Date</th><th class="px-3 py-2 text-left">Actions</th></tr></thead>
+                <thead class="bg-slate-50"><tr>@can('delete-records')<th class="w-8 px-3 py-2"><x-admin.bulk-check resource="inventory-records" all /></th>@endcan<th class="px-3 py-2 text-left">Supplier</th><th class="px-3 py-2 text-left">Invoice</th><th class="px-3 py-2 text-left">Type</th><th class="px-3 py-2 text-left">Item</th><th class="px-3 py-2 text-right">In</th><th class="px-3 py-2 text-right">Out</th><th class="px-3 py-2 text-right">On hand</th><th class="px-3 py-2 text-left">Unit Cost</th><th class="px-3 py-2 text-left">Line Value</th><th class="px-3 py-2 text-left">Total</th><th class="px-3 py-2 text-left">Paid</th><th class="px-3 py-2 text-left">Status</th><th class="px-3 py-2 text-left">Overdue</th><th class="px-3 py-2 text-left">Date</th><th class="px-3 py-2 text-left">Actions</th></tr></thead>
                 <tbody class="divide-y divide-slate-100">
                 @forelse($records as $record)
-                    <tr>
+                    <tr>@can('delete-records')<td class="px-3 py-2"><x-admin.bulk-check resource="inventory-records" :id="$record->id" /></td>@endcan
                         <td class="px-3 py-2">{{ $record->supplier_name }}</td>
                         <td class="px-3 py-2">{{ $record->invoice_number }}</td>
                         <td class="px-3 py-2">{{ $record->item_type }}</td>
@@ -66,7 +68,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="15" class="px-4 py-6 text-center text-slate-500">No records found.</td></tr>
+                    <tr><td colspan="16" class="px-4 py-6 text-center text-slate-500">No records found.</td></tr>
                 @endforelse
                 </tbody>
             </table>

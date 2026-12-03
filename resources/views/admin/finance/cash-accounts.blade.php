@@ -25,12 +25,14 @@
             </p>
         </form>
 
+        <x-admin.bulk-delete resource="cash-accounts" noun="cash account" />
+
         <div class="overflow-x-auto rounded-xl border bg-white">
             <table class="w-full text-left text-sm">
-                <thead class="bg-slate-100"><tr><th class="p-3">Account</th><th class="p-3">Type</th><th class="p-3">Number</th><th class="p-3 text-right">Opening balance</th><th class="p-3">As at</th><th class="p-3">Active</th><th class="p-3"></th></tr></thead>
+                <thead class="bg-slate-100"><tr><th class="p-3 w-8"><x-admin.bulk-check resource="cash-accounts" all /></th><th class="p-3">Account</th><th class="p-3">Type</th><th class="p-3">Number</th><th class="p-3 text-right">Opening balance</th><th class="p-3">As at</th><th class="p-3">Active</th><th class="p-3"></th></tr></thead>
                 <tbody>
                 @forelse($accounts as $account)
-                    <tr class="border-t">
+                    <tr class="border-t"><td class="p-3"><x-admin.bulk-check resource="cash-accounts" :id="$account->id" /></td>
                         <td class="p-3 font-medium">{{ $account->name }}</td>
                         <td class="p-3">{{ $account->typeLabel() }}</td>
                         <td class="p-3 text-slate-600">{{ $account->account_number ?: '—' }}</td>
@@ -45,7 +47,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="7" class="p-6 text-slate-500">No cash accounts yet. Add the till and any bank or MoMo accounts.</td></tr>
+                    <tr><td colspan="8" class="p-6 text-slate-500">No cash accounts yet. Add the till and any bank or MoMo accounts.</td></tr>
                 @endforelse
                 </tbody>
             </table>

@@ -36,9 +36,11 @@
     <button type="submit" class="mt-5 rounded-lg bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800">Add partner</button>
 </form>
 
+<x-admin.bulk-delete resource="partners" noun="partner" />
+
 <x-admin.ecommerce-data-table>
     <thead>
-        <tr>
+        <tr><th><x-admin.bulk-check resource="partners" all /></th>
             <th>Logo</th>
             <th>Name</th>
             <th>Link</th>
@@ -49,7 +51,7 @@
     </thead>
     <tbody class="divide-y divide-slate-100">
         @forelse ($partners as $partner)
-            <tr>
+            <tr><td><x-admin.bulk-check resource="partners" :id="$partner->id" /></td>
                 <td>
                     @if ($partner->logo_path)
                         <img src="{{ asset('storage/' . $partner->logo_path) }}" alt="{{ $partner->name }}" class="h-12 w-20 rounded-md object-contain ring-1 ring-slate-200">
@@ -114,7 +116,7 @@
             </tr>
         @empty
             <tr>
-                <td colspan="6" class="admin-table-empty">No partners added yet. Add one above to show it on the storefront home page.</td>
+                <td colspan="7" class="admin-table-empty">No partners added yet. Add one above to show it on the storefront home page.</td>
             </tr>
         @endforelse
     </tbody>

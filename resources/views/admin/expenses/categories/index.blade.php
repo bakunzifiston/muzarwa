@@ -46,10 +46,6 @@
             <div class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{{ session('status') }}</div>
         @endif
 
-        @if (session('warning'))
-            <div class="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">{{ session('warning') }}</div>
-        @endif
-
         @if ($errors->any())
             <div class="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
                 <ul class="list-inside list-disc space-y-1">
@@ -59,6 +55,8 @@
                 </ul>
             </div>
         @endif
+
+        <x-admin.bulk-delete resource="expense-categories" noun="category" />
 
         <div x-show="showAdd" x-cloak class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
             <h3 class="text-base font-semibold text-slate-900">New operating category</h3>

@@ -37,10 +37,12 @@
                 @endif
             </div>
         </form>
+        <x-admin.bulk-delete resource="products" noun="product" />
+
         <x-admin.ecommerce-data-table>
                 <thead>
                     @php($nextDirection = $direction === 'asc' ? 'desc' : 'asc')
-                    <tr>
+                    <tr><th><x-admin.bulk-check resource="products" all /></th>
                         <th>
                             <a class="admin-table-sort" href="{{ route('admin.ecommerce.catalog.products', array_merge(request()->query(), ['sort' => 'type', 'direction' => $sort === 'type' ? $nextDirection : 'asc'])) }}">Name</a>
                         </th>
@@ -63,7 +65,7 @@
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                     @forelse ($products as $product)
-                        <tr>
+                        <tr><td><x-admin.bulk-check resource="products" :id="$product->id" /></td>
                             <td>{{ $product->type }}</td>
                             <td>{{ $product->name }}</td>
                             <td>{{ $product->barcode ?: 'N/A' }}</td>
@@ -91,7 +93,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="8" class="admin-table-empty">No products found.</td>
+                            <td colspan="9" class="admin-table-empty">No products found.</td>
                         </tr>
                     @endforelse
                 </tbody>

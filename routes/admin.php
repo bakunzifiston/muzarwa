@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\Auth\LoginController;
+use App\Http\Controllers\Admin\BulkDeleteController;
 use App\Http\Controllers\Admin\CashAccountController;
 use App\Http\Controllers\Admin\ContactSubmissionController;
 use App\Http\Controllers\Admin\CustomerController;
@@ -56,6 +57,9 @@ Route::prefix('admin-app')
         // role to the screen it actually works from.
         Route::get('/', DashboardController::class)->name('dashboard');
         Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
+
+        // Multi-select delete. Each resource enforces its own abilities and guards.
+        Route::post('/bulk-delete/{resource}', BulkDeleteController::class)->name('bulk-delete');
 
         // Owner only — login accounts and roles.
         Route::middleware('can:manage-users')->group(function (): void {

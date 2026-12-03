@@ -200,6 +200,8 @@
                 ])
             </form>
 
+            <x-admin.bulk-delete resource="expenses" noun="expense" />
+
             <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
                 <div class="flex items-center justify-between border-b border-slate-200 px-4 py-3">
                     <div>
@@ -211,6 +213,7 @@
                 <table class="min-w-full divide-y divide-slate-200 text-sm">
                     <thead class="bg-slate-50">
                         <tr>
+                            <th class="w-8 px-4 py-3"><x-admin.bulk-check resource="expenses" all /></th>
                             <th class="px-4 py-3 text-left font-semibold text-slate-600">Name</th>
                             <th class="px-4 py-3 text-left font-semibold text-slate-600">Category</th>
                             <th class="px-4 py-3 text-left font-semibold text-slate-600">Date</th>
@@ -222,6 +225,7 @@
                     <tbody class="divide-y divide-slate-100">
                         @forelse ($recentExpenses as $expense)
                             <tr>
+                                <td class="px-4 py-3"><x-admin.bulk-check resource="expenses" :id="$expense->id" /></td>
                                 <td class="px-4 py-3 font-medium text-slate-900">{{ $expense->name }}</td>
                                 <td class="px-4 py-3 text-slate-600">{{ $expense->category?->name }}</td>
                                 <td class="px-4 py-3 text-slate-600">{{ $expense->expense_date->format('j M Y') }}</td>
@@ -240,7 +244,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="px-4 py-8 text-center text-slate-500">No expenses recorded yet.</td>
+                                <td colspan="7" class="px-4 py-8 text-center text-slate-500">No expenses recorded yet.</td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -250,6 +254,8 @@
         @endif
 
         @if ($tab === 'all')
+        <x-admin.bulk-delete resource="expenses" noun="expense" />
+
         <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
             <div class="border-b border-slate-200 px-4 py-3">
                 <h3 class="text-base font-semibold text-slate-900">All expenses &mdash; {{ $year }}</h3>
@@ -258,6 +264,7 @@
             <table class="min-w-full divide-y divide-slate-200 text-sm">
                 <thead class="bg-slate-50">
                     <tr>
+                        <th class="w-8 px-4 py-3"><x-admin.bulk-check resource="expenses" all /></th>
                         <th class="px-4 py-3 text-left font-semibold text-slate-600">Name</th>
                         <th class="px-4 py-3 text-left font-semibold text-slate-600">Category / Supplier</th>
                         <th class="px-4 py-3 text-left font-semibold text-slate-600">Type</th>
@@ -271,6 +278,7 @@
                 <tbody class="divide-y divide-slate-100">
                     @forelse ($allExpenses as $row)
                         <tr>
+                            <td class="px-4 py-3">@if ($row['source'] === 'expense')<x-admin.bulk-check resource="expenses" :id="$row['id']" />@endif</td>
                             <td class="px-4 py-3 font-medium text-slate-900">{{ $row['name'] }}</td>
                             <td class="px-4 py-3 text-slate-600">{{ $row['category'] }}</td>
                             <td class="px-4 py-3">
@@ -301,14 +309,14 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="8" class="px-4 py-8 text-center text-slate-500">No expenses for {{ $year }}.</td>
+                            <td colspan="9" class="px-4 py-8 text-center text-slate-500">No expenses for {{ $year }}.</td>
                         </tr>
                     @endforelse
                 </tbody>
                 @if ($allExpensesCount > 0)
                 <tfoot class="bg-slate-50 font-semibold text-slate-900">
                     <tr>
-                        <td colspan="5" class="px-4 py-3">Total for {{ $year }} (all entries, not just this page)</td>
+                        <td colspan="6" class="px-4 py-3">Total for {{ $year }} (all entries, not just this page)</td>
                         <td class="px-4 py-3 text-right">{{ $formatRwf($allExpensesTotal) }}</td>
                         <td colspan="2" class="px-4 py-3"></td>
                     </tr>

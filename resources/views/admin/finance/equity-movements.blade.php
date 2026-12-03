@@ -25,12 +25,14 @@
             <div class="flex items-end md:col-span-3"><button class="rounded-lg bg-teal-700 px-4 py-2 font-semibold text-white">Record movement</button></div>
         </form>
 
+        <x-admin.bulk-delete resource="equity-movements" noun="equity movement" />
+
         <div class="overflow-x-auto rounded-xl border bg-white">
             <table class="w-full text-left text-sm">
-                <thead class="bg-slate-100"><tr><th class="p-3">Date</th><th class="p-3">Type</th><th class="p-3">Description</th><th class="p-3">Account</th><th class="p-3 text-right">Effect on equity</th><th class="p-3"></th></tr></thead>
+                <thead class="bg-slate-100"><tr><th class="p-3 w-8"><x-admin.bulk-check resource="equity-movements" all /></th><th class="p-3">Date</th><th class="p-3">Type</th><th class="p-3">Description</th><th class="p-3">Account</th><th class="p-3 text-right">Effect on equity</th><th class="p-3"></th></tr></thead>
                 <tbody>
                 @forelse($movements as $movement)
-                    <tr class="border-t">
+                    <tr class="border-t"><td class="p-3"><x-admin.bulk-check resource="equity-movements" :id="$movement->id" /></td>
                         <td class="p-3">{{ $movement->occurred_at?->format('d M Y') }}</td>
                         <td class="p-3">{{ $types[$movement->type] ?? $movement->type }}</td>
                         <td class="p-3 text-slate-600">{{ $movement->description ?: '—' }}</td>
@@ -46,7 +48,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="6" class="p-6 text-slate-500">No equity movements recorded.</td></tr>
+                    <tr><td colspan="7" class="p-6 text-slate-500">No equity movements recorded.</td></tr>
                 @endforelse
                 </tbody>
             </table>

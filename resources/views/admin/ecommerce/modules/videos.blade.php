@@ -31,9 +31,11 @@
             </div>
             <button type="submit" class="mt-5 rounded-lg bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800">Upload Video</button>
         </form>
+        <x-admin.bulk-delete resource="videos" noun="video" />
+
         <x-admin.ecommerce-data-table>
                 <thead>
-                    <tr>
+                    <tr><th><x-admin.bulk-check resource="videos" all /></th>
                         <th>Preview</th>
                         <th>Title</th>
                         <th>Status</th>
@@ -43,7 +45,7 @@
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                     @forelse ($videos as $video)
-                        <tr>
+                        <tr><td><x-admin.bulk-check resource="videos" :id="$video->id" /></td>
                             <td>
                                 <video class="h-16 w-28 rounded-md object-cover ring-1 ring-slate-200" muted playsinline preload="metadata">
                                     <source src="{{ asset('storage/' . $video->video_path) }}">
@@ -95,7 +97,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="admin-table-empty">No videos uploaded yet.</td>
+                            <td colspan="6" class="admin-table-empty">No videos uploaded yet.</td>
                         </tr>
                     @endforelse
                 </tbody>

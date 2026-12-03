@@ -19,9 +19,11 @@
             <p class="text-sm text-amber-800">System cost of goods sold is the FIFO cost of delivered sales. Raw-material purchases are not expensed here; they reach the income statement only when the goods are sold. Review tax, depreciation, category assignments and ledger completeness. Historical workbook versions are not automatically merged.</p>
             <button class="rounded-lg bg-teal-700 px-4 py-2 font-semibold text-white">Create draft</button>
         </form>
-        <div class="overflow-x-auto rounded-xl border bg-white"><table class="w-full text-left text-sm"><thead class="bg-slate-100"><tr><th class="p-3">Report</th><th class="p-3">Period start</th><th class="p-3">Mode / source</th><th class="p-3">Revision</th><th class="p-3">Updated</th></tr></thead><tbody>
-            @forelse($reports as $report)<tr class="border-t"><td class="p-3"><a class="font-semibold text-teal-700" href="{{ route('admin.reports.financial.show', $report) }}">{{ $report->title }}</a></td><td class="p-3">{{ $report->start_date->format('M Y') }}</td><td class="p-3">{{ ucfirst($report->mode) }} / {{ $report->source }}</td><td class="p-3">{{ $report->version }}</td><td class="p-3">{{ $report->updated_at->format('d M Y H:i') }}</td></tr>
-            @empty<tr><td colspan="5" class="p-6 text-slate-500">No financial reports yet. Create the first draft above.</td></tr>@endforelse
+        <x-admin.bulk-delete resource="financial-reports" noun="report" />
+
+        <div class="overflow-x-auto rounded-xl border bg-white"><table class="w-full text-left text-sm"><thead class="bg-slate-100"><tr><th class="p-3 w-8"><x-admin.bulk-check resource="financial-reports" all /></th><th class="p-3">Report</th><th class="p-3">Period start</th><th class="p-3">Mode / source</th><th class="p-3">Revision</th><th class="p-3">Updated</th></tr></thead><tbody>
+            @forelse($reports as $report)<tr class="border-t"><td class="p-3"><x-admin.bulk-check resource="financial-reports" :id="$report->id" /></td><td class="p-3"><a class="font-semibold text-teal-700" href="{{ route('admin.reports.financial.show', $report) }}">{{ $report->title }}</a></td><td class="p-3">{{ $report->start_date->format('M Y') }}</td><td class="p-3">{{ ucfirst($report->mode) }} / {{ $report->source }}</td><td class="p-3">{{ $report->version }}</td><td class="p-3">{{ $report->updated_at->format('d M Y H:i') }}</td></tr>
+            @empty<tr><td colspan="6" class="p-6 text-slate-500">No financial reports yet. Create the first draft above.</td></tr>@endforelse
         </tbody></table></div><x-admin.table-pagination :paginator="$reports" label="reports" />
     </section>
 </x-layouts.admin>

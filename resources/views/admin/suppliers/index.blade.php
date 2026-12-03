@@ -36,10 +36,12 @@
             </div>
         @endif
 
+        <x-admin.bulk-delete resource="suppliers" noun="supplier" />
+
         <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
             <table class="min-w-full divide-y divide-slate-200 text-sm">
                 <thead class="bg-slate-50">
-                    <tr>
+                    <tr><th class="w-8 px-3 py-2"><x-admin.bulk-check resource="suppliers" all /></th>
                         <th class="px-3 py-2 text-left">Supplier</th>
                         <th class="px-3 py-2 text-left">Contact</th>
                         <th class="px-3 py-2 text-right">Deliveries</th>
@@ -52,7 +54,7 @@
                 <tbody class="divide-y divide-slate-100">
                     @forelse($suppliers as $supplier)
                         @php($balance = max(0, (float) ($supplier->total_purchased ?? 0) - (float) ($supplier->total_paid ?? 0)))
-                        <tr class="hover:bg-slate-50/60">
+                        <tr class="hover:bg-slate-50/60"><td class="px-3 py-2"><x-admin.bulk-check resource="suppliers" :id="$supplier->id" /></td>
                             <td class="px-3 py-2"><a href="{{ route('admin.suppliers.show', $supplier) }}" class="font-medium text-teal-800 hover:underline">{{ $supplier->name }}</a></td>
                             <td class="px-3 py-2 text-slate-600">
                                 {{ $supplier->phone ?? '—' }}
@@ -76,7 +78,7 @@
                             </td>
                         </tr>
                     @empty
-                        <tr><td colspan="7" class="px-4 py-6 text-center text-slate-500">No suppliers found.</td></tr>
+                        <tr><td colspan="8" class="px-4 py-6 text-center text-slate-500">No suppliers found.</td></tr>
                     @endforelse
                 </tbody>
             </table>

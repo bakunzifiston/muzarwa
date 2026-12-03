@@ -8,12 +8,14 @@
         <form method="GET" class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
             <div class="flex gap-3"><input name="search" value="{{ $search }}" placeholder="Search batch/staff/barcode..." class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"><button class="rounded-lg border border-slate-300 px-4 py-2 text-sm">Apply</button></div>
         </form>
+        @can('delete-records')<x-admin.bulk-delete resource="productions" noun="production" />@endcan
+
         <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
             <table class="min-w-full divide-y divide-slate-200 text-sm">
-                <thead class="bg-slate-50"><tr><th class="px-3 py-2 text-left">Batch</th><th class="px-3 py-2 text-left">Product</th><th class="px-3 py-2 text-left">Raw Materials & Qty Used</th><th class="px-3 py-2 text-left">Produced</th><th class="px-3 py-2 text-left">Damaged</th><th class="px-3 py-2 text-left">Date</th><th class="px-3 py-2 text-left">Staff</th><th class="px-3 py-2 text-left">Barcode</th><th class="px-3 py-2 text-left">Actions</th></tr></thead>
+                <thead class="bg-slate-50"><tr>@can('delete-records')<th class="w-8 px-3 py-2"><x-admin.bulk-check resource="productions" all /></th>@endcan<th class="px-3 py-2 text-left">Batch</th><th class="px-3 py-2 text-left">Product</th><th class="px-3 py-2 text-left">Raw Materials & Qty Used</th><th class="px-3 py-2 text-left">Produced</th><th class="px-3 py-2 text-left">Damaged</th><th class="px-3 py-2 text-left">Date</th><th class="px-3 py-2 text-left">Staff</th><th class="px-3 py-2 text-left">Barcode</th><th class="px-3 py-2 text-left">Actions</th></tr></thead>
                 <tbody class="divide-y divide-slate-100">
                 @forelse($productions as $production)
-                    <tr>
+                    <tr>@can('delete-records')<td class="px-3 py-2"><x-admin.bulk-check resource="productions" :id="$production->id" /></td>@endcan
                         <td class="px-3 py-2">{{ $production->batch_id }}</td>
                         <td class="px-3 py-2">{{ $production->product?->type }}</td>
                         <td class="px-3 py-2">
@@ -40,7 +42,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="9" class="px-4 py-6 text-center text-slate-500">No productions found.</td></tr>
+                    <tr><td colspan="10" class="px-4 py-6 text-center text-slate-500">No productions found.</td></tr>
                 @endforelse
                 </tbody>
             </table>
